@@ -1,0 +1,167 @@
+/* What the pages add to style.css. */
+:root{--tint:#e3eefa;--bad:#cd322d}
+.open{max-width:38em;margin-top:18px;font-size:20px;line-height:1.5}
+.open+article{margin-top:44px}
+mark{background:none;color:var(--acc);font-weight:700}
+.res.say b{font:750 clamp(27px,2.7vw,36px)/1.15 Figtree,sans-serif;letter-spacing:-.02em;margin-bottom:8px}
+.note,.cap{color:var(--grey);font-size:16px;line-height:1.45}
+dl,dd{margin:0}
+button{font:600 16px/1 Figtree,sans-serif}
+.copy{height:44px;margin-left:18px;padding-inline:16px;vertical-align:middle;letter-spacing:0;color:var(--ink);background:#fff;border:1px solid var(--line);cursor:pointer}
+.copy:hover{border-color:var(--acc);color:var(--acc)}
+
+/* the P.S. */
+.ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,96px);padding:clamp(24px,4vw,52px)}
+.ps p{margin-top:14px;max-width:34em}
+.va .ps{background:var(--tint)}
+.langs p{margin:0;padding-block:13px;border-top:1px solid #b9d3ee;font-size:17px;line-height:1.45;max-width:none}
+.langs p:first-child{border:0}
+.langs [lang=ar],.doc [lang=ar]{font-size:1.18em}
+.vb .ps{background:var(--acc);color:#fff}
+.vb .ps :focus-visible{outline-color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:44px;padding-inline:14px;color:#fff;background:none;border:1px solid #8fb9e2;cursor:pointer}
+.pick button:hover{border-color:#fff}
+.pick [aria-pressed=true]{background:#fff;color:var(--acc);border-color:#fff}
+.doc{display:grid;align-items:center;min-height:132px;margin-top:18px;padding:18px 22px;background:#fff;color:var(--ink);font-size:20px;line-height:1.45}
+.doc p{margin:0}
+.vb .ps dl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.vb .ps dt{color:#d6e6f6}
+.vb .ps dd{font-weight:700;font-size:22px}
+
+/* pages: the menu, the page title, the list of problems on the first page */
+.top{flex-wrap:wrap}
+.top .pages{margin-left:auto}
+.top .side{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);margin-left:clamp(0px,1.4vw,16px);font-size:17px}
+.top .pages a[aria-current]{color:var(--acc);box-shadow:inset 0 -2px var(--acc)}
+.page{border-top:0;padding-top:clamp(36px,5vw,64px)}
+.page h1{font-size:clamp(36px,4.6vw,60px)}
+.page>h1+h2{margin-top:40px}
+.index ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);margin-top:22px}
+.index li{border-top:1px solid var(--line)}
+.index a{display:flex;justify-content:space-between;gap:16px;padding-block:15px;color:var(--ink);text-decoration:none;font-size:19px;line-height:1.35;transition:padding .18s,color .18s}
+.index a::after{content:"→";color:var(--acc);font-weight:700}
+.index a:hover,.index a:focus-visible{color:var(--acc);padding-left:10px}
+.index li:last-child a{color:var(--acc);font-weight:650}
+.more{margin-top:28px}
+
+/* A: a line that shows how far down a long page you are */
+.line{position:fixed;inset:0 0 auto;height:3px;z-index:3;background:var(--acc);transform-origin:0 0;transform:scaleX(0)}
+
+/* B: the email that becomes a record, and the letter pad */
+.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:40px clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,72px)}
+.split h1{font-size:clamp(38px,4.7vw,62px)}
+.split .lead{font-size:clamp(19px,1.7vw,22px)}
+.demo{border:1px solid var(--line);padding:clamp(18px,2.4vw,30px)}
+.demo .msg{margin:8px 0 22px;line-height:1.6}
+.demo mark{transition:background .25s,color .25s;padding:1px 3px;margin-inline:-3px}
+.demo dl{margin:8px 0 16px;border-top:2px solid var(--ink)}
+.demo dl div{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline;padding:8px 6px;border-bottom:1px solid var(--line);transition:opacity .35s,background .25s}
+.demo dt{color:var(--grey);font-size:17px}
+.demo dd{font-weight:700}
+.demo .no,.demo .no dd{color:var(--bad)}
+.demo .off{opacity:0}
+.demo mark.off{opacity:1;color:inherit;font-weight:inherit}
+.demo .hot{background:var(--tint)}
+.demo .no.hot{background:#fbe9e8}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px) minmax(0,200px);gap:24px clamp(24px,4vw,56px);align-items:center;margin-top:40px;border:1px solid var(--line);padding:clamp(18px,3vw,40px)}
+.try[hidden]{display:none}
+.try .intro p{margin-top:14px}
+#pad{display:block;width:100%;aspect-ratio:1;background:#18181b;cursor:crosshair;touch-action:none}
+#sees{display:block;width:112px;height:112px;margin:8px 0 18px;image-rendering:pixelated;background:#000}
+.ans b{display:block;font:800 88px/1 JBMono,Menlo,monospace;color:var(--acc);min-height:88px}
+.ans i{font-style:normal;font-weight:700}
+.ans span{color:var(--grey)}
+.ctl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.ctl button{min-height:44px;padding-inline:18px;color:var(--ink);background:#fff;border:1px solid var(--line);cursor:pointer}
+.ctl button:hover{border-color:var(--acc);color:var(--acc)}
+.ctl label{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.ctl input{width:20px;height:20px;accent-color:var(--acc)}
+
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.try{grid-template-columns:minmax(0,320px) minmax(0,1fr)}.try .intro{grid-column:1/-1}}
+@media(max-width:640px){.top .name{margin-right:auto}.top .pages{order:3;width:100%;margin:0;gap:24px}.top .pages a{padding-block:6px}html{scroll-padding-top:118px}}
+@media(max-width:800px){.ps,.index ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.try{grid-template-columns:minmax(0,1fr);gap:18px}.out{display:grid;grid-template-columns:112px 1fr;grid-auto-flow:column;grid-template-rows:auto auto;column-gap:24px}#sees{margin-bottom:0}.ans{margin-top:8px}.ans b{font-size:72px;min-height:72px}.copy{display:block;margin:14px 0 0}.ps{margin-inline:-18px}}
+@media(prefers-reduced-motion:reduce){.index a,.demo *{transition:none}}
+@media print{.line,.try,.copy{display:none}}
+
+/* C: who Luca is, first. Then the longer About page and the curriculum. */
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.me{border-top:0;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:26px clamp(28px,5vw,72px);padding-block:clamp(32px,4.5vw,64px)}
+.me .who{grid-column:2;grid-row:1;width:100%;max-width:330px;justify-self:end}
+.me img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.me ul{list-style:none;margin:16px 0 0;padding:0;font-size:17px;line-height:1.35;font-weight:600}
+.me li+li{margin-top:8px}
+.me .tell{grid-column:1;grid-row:1}
+.me .tell p{max-width:37em}
+.me .tell p+p{margin-top:16px}
+.me .tell .lead{margin-top:-7px;font-size:clamp(22px,2.15vw,28px);line-height:1.4;font-weight:550;max-width:27em}
+.me .tell .lead+p{margin-top:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.me .tell .btns{margin-top:30px}
+.btns a{padding:9px 18px;color:var(--acc);background:#fff;border:1px solid var(--acc);text-decoration:none;font-weight:550;transition:background-color .15s,color .15s}
+.btns a:hover,.btns a:focus-visible{color:#fff;background:var(--acc)}
+.facts dl{margin:0}
+/* the P.S.: one business document in two languages. Both take the same room, so nothing moves on a click */
+.vc .ps{background:var(--tint);align-items:start}
+.vc .ps .cap{margin:0;color:#4b5563}
+.vc .pick{margin-top:12px}
+.vc .pick button{padding-inline:18px;color:var(--acc);background:#fff;border:1px solid var(--acc);font-weight:550;transition:background-color .15s,color .15s}
+.vc .pick button:hover,.vc .pick [aria-pressed=true]{color:#fff;background:var(--acc)}
+.vc .doc{display:grid;grid-template-rows:auto auto;align-items:stretch;min-height:0;margin:12px 0 14px;padding:0;background:none;font-size:18px;line-height:1.55}
+.vc .doc>*,.vc .doc>[hidden]{grid-area:1/1/3/2;display:grid;grid-template-rows:subgrid}
+.vc .doc>[hidden]{visibility:hidden}
+.paper{padding:18px 22px;background:#fff;border:1px solid #b9d3ee}
+.vc .paper p{margin-top:6px;max-width:none}
+.vc .doc .cap{margin-top:10px}
+.vc .switch dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:8px 0 14px}
+.vc .switch dl div{display:flex;justify-content:space-between;gap:12px;padding-block:9px;border-top:1px solid #b9d3ee}
+.vc .switch dt{color:#4b5563}
+.vc .switch dd{font-weight:700}
+.facts dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(24px,5vw,72px);padding-block:18px}
+.facts dl>div+div{border-top:1px solid var(--line)}
+.facts dt{color:var(--grey)}
+.facts dd{grid-column:2;margin:0;line-height:1.45}
+.facts dd+dd{margin-top:14px}
+.facts dd b{display:block;font-weight:650}
+.facts dd span{color:var(--grey)}
+.vc .facts{padding-block:clamp(14px,1.6vw,22px)}
+.proj ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);list-style:none;padding:0;margin:clamp(20px,2.4vw,32px) 0 0}
+.proj li{position:relative}
+.proj h3{margin-top:16px;font-size:21px}
+.proj h3 a{color:var(--ink);text-decoration-color:var(--acc)}
+.proj h3 a::after{content:"";position:absolute;inset:0}
+.proj li:hover h3 a{color:var(--acc)}
+.proj li:hover figure{border-color:var(--acc)}
+.proj figure button{z-index:1}
+.proj li p{margin-top:4px}
+.bio h2,.cv h2{font-size:clamp(24px,2.3vw,30px)}
+.vc .page:has(+.two){padding-bottom:clamp(24px,3vw,40px)}
+.vc .two.bio,.vc .two.cv{padding-block:clamp(32px,4vw,52px)}
+.bio .btns{margin-top:22px!important}
+.page .btns{margin-top:20px}
+.cv li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 18px}
+.cv li>div:only-child{grid-column:1/-1}
+.cv li+li{margin-top:24px}
+.cv .yr{color:var(--acc);font-weight:650}
+.cv .two p+p,.cv li p+p{margin-top:4px}
+.only{display:none}
+@media(max-width:640px){
+  .me{grid-template-columns:minmax(0,1fr);gap:24px}.me .who{grid-column:1;max-width:none;display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;align-items:center}.me ul{margin:0;font-size:16px}.me .tell{grid-row:2}.me .tell .btns{margin-top:24px;gap:10px}.btns a{padding-inline:14px}
+  .proj ul{grid-template-columns:repeat(3,78%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:0 18px 6px;scroll-padding-inline:18px}.proj li{scroll-snap-align:start}
+  .vc .switch dl{grid-template-columns:minmax(0,1fr)}
+  .facts dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.facts dd{grid-column:1}.cv li{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  @page{size:A4;margin:16mm 17mm}
+  body{font-size:10.5pt;line-height:1.4}
+  .vc .top,.vc #contact,.noprint{display:none!important}
+  .vc main{padding:0;max-width:none}
+  .only{display:block}.only.pubs{padding-top:14pt}
+  .vc .page{padding:0 0 10pt}.vc .page h1{font-size:0;margin:0;max-width:none}.vc .page h1::after{content:"Luca Sala";font-size:26pt}
+  .vc .two.cv{grid-template-columns:32mm minmax(0,1fr);gap:0 8mm;padding-block:11pt}
+  .cv h2{font-size:13pt}.cv li{grid-template-columns:24mm minmax(0,1fr);break-inside:avoid}.cv li+li{margin-top:9pt}
+  .cv.pubs li{display:block}.cv.pubs ul{margin-top:8pt}.cv.pubs li+li{margin-top:6.5pt}
+  .a,.v{font-size:9pt;line-height:1.35}.t{font-size:10pt}
+  .cv.pubs li p,.cv.pubs li p+p{margin:1pt 0 0}.cv.pubs .v a{padding:0;line-height:1.35}
+}

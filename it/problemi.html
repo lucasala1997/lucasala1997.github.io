@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problemi, Luca Sala</title>
+<meta name="description" content="I problemi su cui lavora Luca Sala: scansioni, database, dati in disordine, ricerca, rifiuti e modelli piccoli.">
+<link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230062be'/%3E%3Cpath d='M11 7v18h11' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../ab.css">
+</head>
+<body class="vc">
+<header class="top">
+  <a class="name" href="./">Luca Sala</a>
+  <nav class="pages" aria-label="Pagine"><a href="problemi.html" aria-current="page">Problemi</a> <a href="paper.html">Paper</a> <a href="chi-sono.html">Chi sono</a></nav>
+  <div class="side"><a class="lang" href="../problems.html" lang="en" hreflang="en" aria-label="English">EN</a> <a class="cta" href="#contact">Contatti</a></div>
+</header>
+
+<main id="top">
+<section class="page">
+  <h1>I problemi su cui lavoro</h1>
+  <p class="open">Con altri dati cambiano i dettagli, ma il problema di fondo spesso è uno di questi.</p>
+  <article id="scan">
+    <figure><video src="../video/it/scan.mp4" poster="../video/it/scan.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Scorrono le pagine di un volume scansionato e tre vengono segnate: frontespizio, indice e ISBN. Il frontespizio diventa una scheda. Seguono due errori di lettura veri e un grafico con il tasso di errore di quattro sistemi OCR."></video></figure>
+    <div>
+      <h3>Cercare dentro documenti scansionati</h3>
+      <p>La biblioteca di Palermo da cui è partito il mio lavoro ha 73.200 volumi scansionati in caratteri arabi. Per catalogarli qualcuno dovrebbe aprirli uno per uno e copiare titolo, autore e luogo. Abbiamo scritto una pipeline che trova frontespizio, indice e ISBN e ne estrae il testo.</p>
+      <p>Poi abbiamo confrontato 54 configurazioni OCR su 500 frontespizi. I sistemi fatti apposta per l’arabo, come gruppo, sono arrivati ultimi.</p>
+      <p class="res"><b>&gt; 94%</b> <span>F1 nel trovare frontespizi, indici e ISBN, su un campione di 100 libri</span></p>
+      <p class="where"><span>Può servire per</span> archivi cartacei, contratti, bolle, vecchi cataloghi</p>
+      <p class="links"><a href="https://doi.org/10.1007/978-3-032-06136-2_12">Paper sulla pipeline</a> <a href="https://tpdl.eu/uploads/main/2025/09/paper_31.pdf">Confronto OCR</a> <a href="https://github.com/lucasala1997/dm-lp-tp-500">Dati e codice</a></p>
+    </div>
+  </article>
+  <aside class="ps" id="ps">
+    <div>
+      <h3>P.S. Non vale solo per l’arabo</h3>
+      <p>L’arabo è il caso difficile: si legge da destra a sinistra, le lettere cambiano forma e un puntino può cambiare la parola. Le stesse tecniche funzionano su contratti, manuali, email o schede tecniche, in qualsiasi lingua.</p>
+      <p>Quasi ogni organizzazione ha informazioni importanti chiuse nei documenti. I passi restano gli stessi: trovare le pagine che contano, ricavarne i dati e misurare quanto spesso il risultato è giusto.</p>
+    </div>
+    <div class="switch">
+      <p class="cap">La stessa conferma d’ordine, in due lingue</p>
+      <div class="pick" role="group" aria-label="Lingua del documento"><button type="button" data-l="it" aria-pressed="true">Italiano</button><button type="button" data-l="ar" aria-pressed="false">Arabo</button></div>
+      <div class="doc" aria-live="polite"><div data-l="it"><div class="paper" lang="it"><b>Conferma d’ordine</b><p>Confermiamo l’ordine <mark>4471</mark> per <mark>120 valvole</mark>. La consegna è prevista per il <mark>14 marzo 2027</mark>. Il totale è di <mark>3.480 euro</mark>.</p></div><p class="cap">Si legge da sinistra a destra e le lettere restano separate.</p></div><div data-l="ar" hidden><div class="paper" lang="ar" dir=rtl><b>تأكيد الطلب</b><p>نؤكد الطلب رقم <mark>٤٤٧١</mark> لعدد <mark>١٢٠ صمامًا</mark>. موعد التسليم المتوقع هو <mark>١٤ مارس ٢٠٢٧</mark>. المبلغ الإجمالي <mark>٣٬٤٨٠ يورو</mark>.</p></div><p class="cap">Si legge da destra a sinistra, le lettere si uniscono e 4471 si scrive <span lang="ar">٤٤٧١</span>.</p></div></div>
+      <p class="cap">I dati che se ne ricavano sono gli stessi</p>
+      <dl><div><dt>ordine</dt><dd>4471</dd></div><div><dt>quantità</dt><dd>120 valvole</dd></div><div><dt>consegna</dt><dd>14/03/2027</dd></div><div><dt>totale</dt><dd>3.480 €</dd></div></dl>
+      <p class="cap">Esempio inventato per questa pagina.</p>
+    </div>
+  </aside>
+  <article id="match">
+    <figure><video src="../video/it/match.mp4" poster="../video/it/match.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="La stessa vite è scritta in tre modi in tre elenchi e viene abbinata a una sola voce dell’elenco ufficiale. Il modello sceglie fra voci esistenti e una persona conferma. Una voce poco chiara viene messa da parte."></video></figure>
+    <div>
+      <h3>Abbinare dati che usano nomi diversi</h3>
+      <p>Quando due uffici o due programmi descrivono la stessa cosa, spesso usano codici e abbreviazioni diverse, e i dati non si possono unire.</p>
+      <p>Ho lavorato a un sistema in cui il modello interpreta la voce, cerca quelle simili in un elenco di riferimento e ne propone alcune. Può scegliere solo voci che esistono, e alla fine decide una persona.</p>
+      <p class="where"><span>Può servire per</span> cataloghi prodotti, anagrafiche, cambi di gestionale, dati che arrivano da più sedi</p>
+    </div>
+  </article>
+  <article id="ask">
+    <figure><video src="../video/it/ask.mp4" poster="../video/it/ask.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="La richiesta Elenca i corsi recenti dà una, tre o cinque righe a seconda della query. Il sistema chiede: recenti da quando? Poi un grafico: circa metà delle domande ambigue viene trattata come chiara."></video></figure>
+    <div>
+      <h3>Interrogare un database a parole</h3>
+      <p>Chi non conosce SQL potrebbe fare domande a un database nella propria lingua e lasciare che la query la scriva un modello. Però le domande sono spesso vaghe. “I corsi recenti” può voler dire una riga o cinque, e il risultato sbagliato sembra buono quanto quello giusto.</p>
+      <p>In ABISS abbiamo fatto parlare dieci modelli con utenti simulati, per vedere se chiedono quando qualcosa non è chiaro. A Coruña ho lavorato a DSL-Xpert 2.0, che scrive codice in linguaggi specialistici.</p>
+      <p class="res"><b>Circa metà</b> <span>delle domande ambigue è stata presa per chiara dai dieci modelli che abbiamo provato</span></p>
+      <p class="where"><span>Può servire per</span> report, strumenti interni, accesso ai dati per chi non scrive SQL</p>
+      <p class="links"><a href="https://arxiv.org/abs/2607.23340">Paper ABISS</a> <a href="https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction">Codice ABISS</a> <a href="https://doi.org/10.1016/j.infsof.2025.107954">DSL-Xpert 2.0</a></p>
+    </div>
+  </article>
+  <article id="draft">
+    <figure><video src="../video/it/draft.mp4" poster="../video/it/draft.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Un rapporto di manutenzione del mese scorso dà il formato. Quello nuovo viene compilato dai file di questo mese, un campo mancante viene segnalato, e una persona lo completa e lo controlla."></video></figure>
+    <div>
+      <h3>Scrivere documenti tecnici ripetitivi</h3>
+      <p>Rapporti, verifiche, documentazione: ogni volta cambia poco, ma vanno riscritti nel formato giusto.</p>
+      <p>Ho lavorato ad assistenti che leggono i file di partenza, seguono un esempio già fatto e preparano una bozza. Se manca un’informazione lo segnalano. Poi la bozza la controlla chi conosce il lavoro.</p>
+      <p class="where"><span>Può servire per</span> documentazione tecnica, codice, report ricorrenti, procedure</p>
+    </div>
+  </article>
+  <article id="rank">
+    <figure><video src="../video/it/rank.mp4" poster="../video/it/rank.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Due liste di risultati si riordinano. Per il tema comune il documento giusto finisce primo, per quello sensibile quarto, sotto la linea dove l’AI smette di leggere. Poi il calo misurato: 4 per cento per la ricerca a parole chiave, fino all’11 per cento per gli embedding."></video></figure>
+    <div>
+      <h3>Trovare il documento giusto</h3>
+      <p>Un assistente che risponde usando i tuoi documenti deve prima cercarli, e di solito legge solo i primi risultati.</p>
+      <p>L’abbiamo misurato su raccolte di ḥadīth, i detti attribuiti a Maometto. Sui temi sensibili il documento giusto tende a finire più in basso nella lista, quindi la risposta può essere scritta senza.</p>
+      <p class="res"><b>Fino all’11%</b> <span>di calo nel punteggio di ranking sui temi sensibili, contro il 4% della semplice ricerca per parole chiave</span></p>
+      <p class="where"><span>Può servire per</span> ricerca documentale, knowledge base, assistenti che rispondono dai tuoi file</p>
+      <p class="links"><a href="https://doi.org/10.1007/978-3-031-72440-4_5">Paper</a></p>
+    </div>
+  </article>
+  <article id="refuse">
+    <figure><video src="../video/it/refuse.mp4" poster="../video/it/refuse.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Una domanda che conta soltanto i pazienti riceve un rifiuto. Un grafico mostra i rifiuti passare dal 6 al 78 per cento cambiando solo le istruzioni. Poi due brani da tradurre: uno viene tradotto, l’altro rifiutato."></video></figure>
+    <div>
+      <h3>Capire quando un modello si rifiuta</h3>
+      <p>I modelli sono addestrati a rifiutare le richieste pericolose, ma a volte rifiutano anche quelle innocue, come contare i pazienti nel database di un ospedale o tradurre una pagina che parla di una guerra.</p>
+      <p>Misuriamo quanto spesso succede e da che cosa dipende. Le istruzioni date al modello, o i documenti che accompagnano la domanda, spesso contano più della domanda.</p>
+      <p class="res"><b>6% → 78%</b> <span>rifiuti medi di Llama-2 sulle stesse domande a un database, quando le istruzioni diventano più severe</span></p>
+      <p class="where"><span>Può servire per</span> sanità, testi legali, archivi storici e religiosi</p>
+      <p class="links"><a href="https://aclanthology.org/2025.findings-acl.1243">Paper COVER</a> <a href="https://github.com/giosullutrone/COVER">Codice COVER</a> <a href="https://ceur-ws.org/Vol-4182/paper32.pdf">Rifiuti nel text-to-SQL</a></p>
+    </div>
+  </article>
+  <article id="small">
+    <figure><video src="../video/it/small.mp4" poster="../video/it/small.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Lettere scritte a mano, prima pulite e poi con rumore, vengono lette da un programma mostrato per intero sotto. Poi il video lo spiega passo per passo."></video></figure>
+    <div>
+      <h3>Usare modelli molto piccoli</h3>
+      <p>Per un compito solo spesso non serve un modello enorme. Uno piccolo può girare su hardware economico e lasciare i dati dove sono.</p>
+      <p>Per vedere fin dove si arriva ho scritto un programma che legge lettere scritte a mano in 1.428 byte, pesi inclusi. Python, NumPy e SciPy non sono contati.</p>
+      <p class="res"><b>90,9%</b> <span>delle lettere di test lette bene, e 85,4% quando un pixel su cinque è rumore</span></p>
+      <p class="where"><span>Può servire per</span> dispositivi, dati privati, grandi volumi</p>
+      <p class="links"><a href="https://github.com/lucasala1997/emnist-letters-1428b">Codice</a> <a href="https://x.com/Lucasala97/status/2138041546591391839">Thread su X</a></p>
+    </div>
+  </article>
+</section>
+
+<section id="contact" class="two">
+  <h2>Contatti</h2>
+  <div>
+    <p>Se lavori su problemi simili, scrivimi. Sono aperto a collaborazioni con gruppi di ricerca, biblioteche e aziende.</p>
+    <p class="mail"><a href="mailto:luca.sala@unimore.it">luca.sala@unimore.it</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/sala-luca/">LinkedIn</a> <a href="https://github.com/lucasala1997">GitHub</a> <a href="https://x.com/Lucasala97">X</a></p>
+  </div>
+</section>
+</main>
+<script src="../page.js"></script>
+<script src="../ab.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problems, Luca Sala</title>
+<meta name="description" content="The problems Luca Sala works on: scans, databases, messy data, search, refusals and small models.">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230062be'/%3E%3Cpath d='M11 7v18h11' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ab.css">
+</head>
+<body class="vc">
+<header class="top">
+  <a class="name" href="./">Luca Sala</a>
+  <nav class="pages" aria-label="Pages"><a href="problems.html" aria-current="page">Problems</a> <a href="papers.html">Papers</a> <a href="about.html">About</a></nav>
+  <div class="side"><a class="lang" href="it/problemi.html" lang="it" hreflang="it" aria-label="Italiano">IT</a> <a class="cta" href="#contact">Contact</a></div>
+</header>
+
+<main id="top">
+<section class="page">
+  <h1>Problems I work on</h1>
+  <p class="open">With other data the details change, but the problem underneath is often one of these.</p>
+  <article id="scan">
+    <figure><video src="video/scan.mp4" poster="video/scan.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Pages of a scanned volume scroll by and three are marked: title page, index and ISBN. The title page is read into a record. Two real reading errors follow, then a chart of character error rates for four OCR systems."></video></figure>
+    <div>
+      <h3>Searching scanned documents</h3>
+      <p>The library in Palermo where my work started has 73,200 scanned volumes in Arabic script. To catalogue them, somebody would have to open each one and copy title, author and place. We wrote a pipeline that finds the title page, the index and the ISBN, and extracts their text.</p>
+      <p>Then we compared 54 OCR setups on 500 title pages. As a group, the systems made for Arabic came last.</p>
+      <p class="res"><b>&gt; 94%</b> <span>F1 score in finding title pages, indexes and ISBNs, on a sample of 100 books</span></p>
+      <p class="where"><span>Useful for</span> paper archives, contracts, delivery notes, old catalogues</p>
+      <p class="links"><a href="https://doi.org/10.1007/978-3-032-06136-2_12">Pipeline paper</a> <a href="https://tpdl.eu/uploads/main/2025/09/paper_31.pdf">OCR benchmark</a> <a href="https://github.com/lucasala1997/dm-lp-tp-500">Data and code</a></p>
+    </div>
+  </article>
+  <aside class="ps" id="ps">
+    <div>
+      <h3>P.S. It isn’t only about Arabic</h3>
+      <p>Arabic is the hard case: it runs right to left, letters change shape, and a dot can change the word. The same techniques work on contracts, manuals, emails or data sheets, in any language.</p>
+      <p>Almost every organisation has important information locked inside its documents. The steps stay the same: find the pages that matter, extract the data, and measure how often the result is right.</p>
+    </div>
+    <div class="switch">
+      <p class="cap">The same order confirmation, in two languages</p>
+      <div class="pick" role="group" aria-label="Language of the document"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ar" aria-pressed="false">Arabic</button></div>
+      <div class="doc" aria-live="polite"><div data-l="en"><div class="paper" lang="en"><b>Order confirmation</b><p>We confirm order <mark>4471</mark> for <mark>120 valves</mark>. Delivery is expected on <mark>14 March 2027</mark>. The total is <mark>3,480 euros</mark>.</p></div><p class="cap">You read it from left to right, and the letters stay separate.</p></div><div data-l="ar" hidden><div class="paper" lang="ar" dir=rtl><b>تأكيد الطلب</b><p>نؤكد الطلب رقم <mark>٤٤٧١</mark> لعدد <mark>١٢٠ صمامًا</mark>. موعد التسليم المتوقع هو <mark>١٤ مارس ٢٠٢٧</mark>. المبلغ الإجمالي <mark>٣٬٤٨٠ يورو</mark>.</p></div><p class="cap">You read it from right to left, the letters join up, and 4471 is written <span lang="ar">٤٤٧١</span>.</p></div></div>
+      <p class="cap">The data that come out are the same</p>
+      <dl><div><dt>order</dt><dd>4471</dd></div><div><dt>quantity</dt><dd>120 valves</dd></div><div><dt>delivery</dt><dd>14/03/2027</dd></div><div><dt>total</dt><dd>€3,480</dd></div></dl>
+      <p class="cap">Example made up for this page.</p>
+    </div>
+  </aside>
+  <article id="match">
+    <figure><video src="video/match.mp4" poster="video/match.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="The same screw is written in three ways in three lists and is matched to one entry of the official list. The model picks among existing entries and a person confirms. An unclear entry is set aside."></video></figure>
+    <div>
+      <h3>Matching data that uses different names</h3>
+      <p>When two offices or two programs describe the same thing, they often use different codes and abbreviations, and the data can’t be joined.</p>
+      <p>I have worked on a system where the model interprets the entry, looks for similar ones in a reference list and proposes a few. It can only choose entries that exist, and a person decides.</p>
+      <p class="where"><span>Useful for</span> product catalogues, customer and supplier records, software migrations, data from several sites</p>
+    </div>
+  </article>
+  <article id="ask">
+    <figure><video src="video/ask.mp4" poster="video/ask.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="The request List recent courses gives one, three or five rows depending on the query. The system asks: recent since when? Then a chart: about half of ambiguous questions are treated as clear."></video></figure>
+    <div>
+      <h3>Asking a database in plain words</h3>
+      <p>People who don’t know SQL could ask a database questions in their own language and let a model write the query. But questions are often vague. “Recent courses” can mean one row or five, and the wrong result looks as good as the right one.</p>
+      <p>In ABISS we had ten models talk to simulated users, to see whether they ask when something is unclear. In A Coruña I worked on DSL-Xpert 2.0, which writes code in specialised languages.</p>
+      <p class="res"><b>About half</b> <span>of the ambiguous questions were treated as clear by the ten models we tested</span></p>
+      <p class="where"><span>Useful for</span> reporting, internal tools, data access for people who don’t write SQL</p>
+      <p class="links"><a href="https://arxiv.org/abs/2607.23340">ABISS paper</a> <a href="https://github.com/giosullutrone/ABISS-Evaluating-Text-to-SQL-Systems-Through-Agent-Interaction">ABISS code</a> <a href="https://doi.org/10.1016/j.infsof.2025.107954">DSL-Xpert 2.0</a></p>
+    </div>
+  </article>
+  <article id="draft">
+    <figure><video src="video/draft.mp4" poster="video/draft.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="A maintenance report from last month gives the format. The new one is filled in from this month’s files, a missing field is flagged, and a person completes and checks it."></video></figure>
+    <div>
+      <h3>Writing repetitive technical documents</h3>
+      <p>Reports, checks, documentation: little changes each time, but they have to be written again in the right format.</p>
+      <p>I have worked on assistants that read the source files, follow an example that is already done and prepare a draft. If something is missing they say so. Whoever knows the job then checks the draft.</p>
+      <p class="where"><span>Useful for</span> technical documentation, code, recurring reports, procedures</p>
+    </div>
+  </article>
+  <article id="rank">
+    <figure><video src="video/rank.mp4" poster="video/rank.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Two lists of search results reorder themselves. For the everyday topic the right document ends up first, for the sensitive one it ends up fourth, below the line where the AI stops reading. Then the measured drop: 4 percent for keyword search, up to 11 percent for embeddings."></video></figure>
+    <div>
+      <h3>Finding the right document</h3>
+      <p>An assistant that answers from your documents has to search them first, and it usually reads only the first results.</p>
+      <p>We measured this on collections of ḥadīth, the sayings attributed to Muhammad. On sensitive topics the right document tends to end up lower in the list, so the answer may be written without it.</p>
+      <p class="res"><b>Up to 11%</b> <span>drop in ranking score on sensitive topics, against 4% for plain keyword search</span></p>
+      <p class="where"><span>Useful for</span> document search, knowledge bases, assistants that answer from your files</p>
+      <p class="links"><a href="https://doi.org/10.1007/978-3-031-72440-4_5">Paper</a></p>
+    </div>
+  </article>
+  <article id="refuse">
+    <figure><video src="video/refuse.mp4" poster="video/refuse.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="A question that only counts patients gets a refusal. A chart shows refusals going from 6 to 78 percent when only the instructions change. Then two passages to translate: one is translated, the other refused."></video></figure>
+    <div>
+      <h3>Understanding when a model refuses</h3>
+      <p>Models are trained to refuse dangerous requests, but sometimes they also refuse harmless ones, like counting the patients in a hospital database or translating a page that mentions a war.</p>
+      <p>We measure how often this happens and what it depends on. The instructions given to the model, or the documents that come with the question, often matter more than the question.</p>
+      <p class="res"><b>6% → 78%</b> <span>average refusals by Llama-2 on the same database questions, once its instructions got stricter</span></p>
+      <p class="where"><span>Useful for</span> healthcare, legal texts, historical and religious archives</p>
+      <p class="links"><a href="https://aclanthology.org/2025.findings-acl.1243">COVER paper</a> <a href="https://github.com/giosullutrone/COVER">COVER code</a> <a href="https://ceur-ws.org/Vol-4182/paper32.pdf">Refusals in text-to-SQL</a></p>
+    </div>
+  </article>
+  <article id="small">
+    <figure><video src="video/small.mp4" poster="video/small.jpg" width="1080" height="1080" muted loop playsinline controls preload="none" aria-label="Handwritten letters, clean and then with noise, are read by a program shown in full below them. The video then goes through the program step by step."></video></figure>
+    <div>
+      <h3>Using very small models</h3>
+      <p>A single task often doesn’t need a huge model. A small one can run on cheap hardware and leave the data where it is.</p>
+      <p>To see how far this goes, I wrote a program that reads handwritten letters in 1,428 bytes, weights included. Python, NumPy and SciPy are not counted.</p>
+      <p class="res"><b>90.9%</b> <span>of the test letters read correctly, and 85.4% when one pixel in five is noise</span></p>
+      <p class="where"><span>Useful for</span> devices, private data, high volumes</p>
+      <p class="links"><a href="https://github.com/lucasala1997/emnist-letters-1428b">Code</a> <a href="https://x.com/Lucasala97/status/2138041546591391839">Thread on X</a></p>
+    </div>
+  </article>
+</section>
+
+<section id="contact" class="two">
+  <h2>Contact</h2>
+  <div>
+    <p>If you work on similar problems, write to me. I’m open to collaborations with research groups, libraries and companies.</p>
+    <p class="mail"><a href="mailto:luca.sala@unimore.it">luca.sala@unimore.it</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/sala-luca/">LinkedIn</a> <a href="https://github.com/lucasala1997">GitHub</a> <a href="https://x.com/Lucasala97">X</a></p>
+  </div>
+</section>
+</main>
+<script src="page.js"></script>
+<script src="ab.js"></script>
+</body>
+</html>
